@@ -227,6 +227,65 @@
       var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); });
     });
 
+    // Fotoğrafa basınca büyüt (lightbox): aynı kategorinin fotoğrafları arasında gezilebilir.
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Fotoğraf görüntüleyici");
+    box.innerHTML = '<button class="lb-close" aria-label="Kapat">&times;</button>' +
+      '<button class="lb-nav lb-prev" aria-label="Önceki fotoğraf">&#8249;</button>' +
+      '<div class="lb-track"></div>' +
+      '<button class="lb-nav lb-next" aria-label="Sonraki fotoğraf">&#8250;</button>' +
+      '<div class="lb-bar"><span class="lb-title"></span><span class="lb-count"></span></div>';
+    document.body.appendChild(box);
+    var lbTrack = box.querySelector(".lb-track"), lbCat = null, lbLast = null, lbT;
+    function lbIdx() { return Math.round(lbTrack.scrollLeft / lbTrack.clientWidth); }
+    function lbUpdate() {
+      var i = lbIdx(), n = lbCat.photos.length;
+      box.querySelector(".lb-count").textContent = i + 1 + " / " + n;
+      box.querySelector(".lb-prev").hidden = i === 0;
+      box.querySelector(".lb-next").hidden = i === n - 1;
+    }
+    function lbGo(d) { lbTrack.scrollTo({ left: (lbIdx() + d) * lbTrack.clientWidth, behavior: "smooth" }); }
+    function lbOpen(cat, i) {
+      lbCat = cat; lbLast = document.activeElement;
+      lbTrack.innerHTML = cat.photos.map(function (p) {
+        return '<figure class="lb-slide"><img src="' + p.src + '" alt="' + p.alt + '"></figure>';
+      }).join("");
+      box.querySelector(".lb-title").textContent = cat.caption;
+      box.hidden = false;
+      document.documentElement.classList.add("lb-open");
+      lbTrack.scrollLeft = i * lbTrack.clientWidth;
+      lbUpdate();
+      box.querySelector(".lb-close").focus();
+    }
+    function lbClose() {
+      box.hidden = true;
+      document.documentElement.classList.remove("lb-open");
+      if (lbLast) lbLast.focus();
+    }
+    box.querySelector(".lb-close").addEventListener("click", lbClose);
+    box.querySelector(".lb-prev").addEventListener("click", function () { lbGo(-1); });
+    box.querySelector(".lb-next").addEventListener("click", function () { lbGo(1); });
+    box.addEventListener("click", function (e) { if (e.target.classList.contains("lb-slide")) lbClose(); });
+    lbTrack.addEventListener("scroll", function () { clearTimeout(lbT); lbT = setTimeout(lbUpdate, 60); });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") lbClose();
+      if (e.key === "ArrowRight") lbGo(1);
+      if (e.key === "ArrowLeft") lbGo(-1);
+    });
+    gal.querySelectorAll(".post").forEach(function (post, ci) {
+      post.querySelectorAll(".post-slide img").forEach(function (img, i) {
+        img.setAttribute("role", "button");
+        img.setAttribute("tabindex", "0");
+        img.addEventListener("click", function () { lbOpen(cats[ci], i); });
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbOpen(cats[ci], i); } });
+      });
+    });
+
     document.querySelectorAll(".hl-item").forEach(function (a) {
       a.addEventListener("click", function () {
         var el = document.getElementById(a.getAttribute("href").slice(1));
