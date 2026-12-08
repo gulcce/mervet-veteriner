@@ -26,9 +26,17 @@ window.SITE = {
   // placeId: Google Haritalar'daki işletme kimliği (ChIJ... ile başlar).
   // Doluysa "Yorum Yap" butonu doğrudan yorum penceresini açar.
   googlePlaceId: "",
-  // Google puanı ve yorum sayısı. Boş bırakılırsa puan kutusu gösterilmez.
-  googleRating: null,      // ör. 4.9
-  googleReviewCount: null, // ör. 128
+  // İşletmenin Google Haritalar sayfası (yorumları oku / yorum yap buraya gider)
+  googleMapsUrl: "https://www.google.com/maps?cid=7409612077206660449",
+  // Google puanı ve yorum sayısı (Google Haritalar, 8 Aralık 2026). Boş bırakılırsa puan gösterilmez.
+  googleRating: 4.9,
+  googleReviewCount: 266,
+  // Puan kutusunun altında gösterilen yorumlar (Google'daki yorumlardan kısaltılmış alıntılar)
+  googleReviews: [
+    { name: "Özgün A.", text: "Kedimiz Eylül'ün kısırlaştırılması, aşı takibi ve kilo kontrolü İlhan hocamız tarafından yapılıyor. Kesinlikle gönül rahatlığıyla dostlarımızı götürebileceğimiz bir klinik." },
+    { name: "Elif K.", text: "Daha önce birden fazla yere gittik ama iletişim ve şeffaflık konusunda İlhan hocamda içimiz çok rahat etti." },
+    { name: "Burak K.", text: "Can dostlarımızı emanet edebileceğimiz, onlara gerçekten sevgiyle yaklaşan bir ekip bulmak çok kıymetli." },
+  ],
 
   // Ankara Veteriner Hekimleri Odası asgari ücret tarifeleri sayfası
   priceListUrl: "https://www.avho.org.tr/asgari-ucret-tarifeleri/",

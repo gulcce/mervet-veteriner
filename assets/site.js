@@ -22,8 +22,8 @@
     return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg);
   }
   var igLink = "https://www.instagram.com/" + S.instagram + "/";
-  var mapsLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.mapQuery) +
-    (S.googlePlaceId ? "&query_place_id=" + S.googlePlaceId : "");
+  var mapsLink = S.googleMapsUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.mapQuery) +
+    (S.googlePlaceId ? "&query_place_id=" + S.googlePlaceId : ""));
   var reviewLink = S.googlePlaceId
     ? "https://search.google.com/local/writereview?placeid=" + S.googlePlaceId
     : mapsLink;
@@ -143,15 +143,20 @@
       var full = Math.round(S.googleRating);
       var stars = "";
       for (var i = 0; i < 5; i++) stars += i < full ? ICONS.star : ICONS.star.replace("#fbbc04", "#dfe5e4");
-      left = ICONS.google + '<div><div class="rating-score">' + S.googleRating.toLocaleString("tr-TR", { minimumFractionDigits: 1 }) + "</div>" +
-        '<div class="stars">' + stars + '</div><div class="rating-meta">Google' + (S.googleReviewCount ? " · " + S.googleReviewCount + " yorum" : "") + "</div></div>";
+      left = ICONS.google + '<div><h3 style="margin:0 0 6px">Google yorumlarımız</h3>' +
+        '<div class="rating-line"><span class="rating-score">' + S.googleRating.toLocaleString("tr-TR", { minimumFractionDigits: 1 }) + "</span>" +
+        '<span class="stars">' + stars + '</span></div><div class="rating-meta">' + (S.googleReviewCount ? S.googleReviewCount + " Google yorumu" : "Google") + "</div></div>";
     } else {
       left = ICONS.google + '<div><h3 style="margin:0 0 4px">Google yorumlarımız</h3><div class="rating-meta">Deneyiminizi paylaşın, başka hayvan dostlarına yol gösterin.</div></div>';
     }
     el.innerHTML =
       '<div class="rating-left">' + left + "</div>" +
       '<div class="btn-row"><a class="btn btn-ghost" style="color:var(--teal-dark)" data-maps-x href="#">Yorumları Oku</a>' +
-      '<a class="btn btn-primary" data-review-x href="#">' + ICONS.star.replace("#fbbc04", "#fff") + "Yorum Yap</a></div>";
+      '<a class="btn btn-primary" data-review-x href="#">' + ICONS.star.replace("#fbbc04", "#fff") + "Yorum Yap</a></div>" +
+      ((S.googleReviews || []).length ? '<div class="review-list">' + S.googleReviews.map(function (r) {
+        return '<figure class="review"><div class="stars">' + ICONS.star.repeat(5) + "</div>" +
+          "<blockquote>“" + r.text + "”</blockquote><figcaption>" + r.name + " · Google yorumu</figcaption></figure>";
+      }).join("") + "</div>" : "");
     setExternal(el.querySelector("[data-maps-x]"), mapsLink);
     setExternal(el.querySelector("[data-review-x]"), reviewLink);
   });
