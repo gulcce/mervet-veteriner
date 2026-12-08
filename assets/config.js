@@ -54,12 +54,37 @@ window.SITE = {
 
   // Galeri fotoğrafları: assets/img klasörüne koyup buraya ekleyin.
   // ör. { src: "assets/img/muayene-odasi.jpg", alt: "Muayene odamız" }
-  gallery: [
-    { src: "assets/img/klinik-on-cephe.jpg", alt: "Mer-Vet Veteriner Kliniği ön cephesi ve ekibimiz", pos: "center 62%" },
-    { src: "assets/img/hekim-ve-hasta.jpg", alt: "Veteriner hekimimiz muayene sırasında", pos: "center" },
-    { src: "assets/img/sari-kedi.jpg", alt: "Kliniğimizin sevimli misafiri", pos: "center 10%" },
-    { src: "assets/img/kara-kopek.jpg", alt: "Mutlu dostlarımızdan biri", pos: "center" },
-    { src: "assets/img/kardes-kediler.jpg", alt: "Kardeş kedilerimiz", pos: "center" },
-    { src: "assets/img/yorkshire.jpg", alt: "Kontrole gelen minik dostumuz", pos: "center 88%" },
+  // Galeri: Instagram'daki öne çıkanlar gibi kategoriler; her kategori kaydırmalı bir kutu.
+  // cover = yuvarlak simgede görünen fotoğraf, pos = kırpma odağı (object-position).
+  galleryCategories: [
+    { id: "klinigimiz", title: "Kliniğimiz", caption: "Kliniğimiz ve ekibimiz", cover: "assets/img/klinik-on-cephe.jpg", coverPos: "center 70%", photos: [
+      { src: "assets/img/klinik-on-cephe.jpg", alt: "Mer-Vet Veteriner Kliniği ön cephesi ve ekibimiz", pos: "center 62%" },
+      { src: "assets/img/hekim-ve-hasta.jpg", alt: "Veteriner hekimimiz muayene sırasında", pos: "center" },
+      { src: "assets/img/galeri/hekim-husky.jpg", alt: "Veteriner hekimimiz bir husky yavrusuyla", pos: "center 40%" },
+      { src: "assets/img/galeri/hekim-labrador.jpg", alt: "Veteriner hekimimiz bir labradorla", pos: "center 45%" },
+      { src: "assets/img/galeri/hekim-beyaz-kopek.jpg", alt: "Veteriner hekimimiz minik bir dostumuzla", pos: "center" },
+    ] },
+    { id: "kedi-mezunlar", title: "Mezun 🐱", caption: "Kedi mezunlarımız", cover: "assets/img/sari-kedi.jpg", coverPos: "center 15%", photos: [
+      { src: "assets/img/sari-kedi.jpg", alt: "Sarı kedi dostumuz", pos: "center 20%" },
+      { src: "assets/img/galeri/tekir-kedi.jpg", alt: "Tekir kedi dostumuz", pos: "center 35%" },
+      { src: "assets/img/kardes-kediler.jpg", alt: "Kardeş kediler", pos: "center" },
+      { src: "assets/img/galeri/beyaz-kedi.jpg", alt: "Beyaz kedi dostumuz", pos: "center" },
+      { src: "assets/img/galeri/iki-kedi.jpg", alt: "Taşıma çantasında iki kedi", pos: "center" },
+      { src: "assets/img/galeri/kedi-tasima.jpg", alt: "Taşıma çantasında dinlenen kedi", pos: "center 60%" },
+      { src: "assets/img/galeri/yavru-kediler.jpg", alt: "Yavru kedi dostlarımız", pos: "center" },
+    ] },
+    { id: "kopek-mezunlar", title: "Mezun 🐶", caption: "Köpek mezunlarımız", cover: "assets/img/kara-kopek.jpg", coverPos: "45% 35%", photos: [
+      { src: "assets/img/kara-kopek.jpg", alt: "Çimenlerde dinlenen köpek dostumuz", pos: "center 60%" },
+      { src: "assets/img/galeri/beyaz-kopek.jpg", alt: "Gülümseyen beyaz köpek dostumuz", pos: "center 40%" },
+      { src: "assets/img/yorkshire.jpg", alt: "Kontrole gelen yorkshire dostumuz", pos: "center 88%" },
+      { src: "assets/img/galeri/cocker.jpg", alt: "Cocker spaniel dostumuz", pos: "center 30%" },
+      { src: "assets/img/galeri/chow-chow.jpg", alt: "Chow chow dostumuz", pos: "75% center" },
+      { src: "assets/img/galeri/beyaz-kopek-portre.jpg", alt: "Beyaz köpek dostumuzun portresi", pos: "center 30%" },
+    ] },
+    { id: "pet-kuafor", title: "Pet Kuaför", caption: "Pet kuaför: bakım ve tıraş", cover: "assets/img/galeri/kedi-tiras.jpg", coverPos: "center 25%", photos: [
+      { src: "assets/img/galeri/kedi-tiras.jpg", alt: "Tıraş sonrası beyaz kedi dostumuz", pos: "center 30%" },
+      { src: "assets/img/galeri/pomeranian-bakim.jpg", alt: "Bakımı yapılan pomeranian dostumuz", pos: "center" },
+      { src: "assets/img/galeri/cocker-bakim.jpg", alt: "Bakım sonrası cocker spaniel dostumuz", pos: "center 40%" },
+    ] },
   ],
 };

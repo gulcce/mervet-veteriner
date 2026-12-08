@@ -175,17 +175,64 @@
   });
 
   // ---------- Gallery ----------
+  // ---------- Galeri: öne çıkanlar + kaydırmalı kutular ----------
   var gal = document.querySelector("[data-gallery]");
-  if (gal) {
-    if (S.gallery.length) {
-      gal.innerHTML = S.gallery.map(function (g) {
-        return '<figure class="gallery-item" style="margin:0"><img src="' + g.src + '" alt="' + g.alt + '" loading="lazy" style="object-position:' + (g.pos || "center") + '"></figure>';
-      }).join("");
-    } else {
-      var labels = ["Kliniğimiz", "Muayene odamız", "Mutlu dostlarımız", "Aşı günü", "Bekleme alanı", "Ekibimiz"];
-      gal.innerHTML = labels.map(function (l) {
-        return '<div class="gallery-item placeholder"><div>' + ICONS.paw + l + "<br><small>Fotoğraf yakında</small></div></div>";
+  var cats = S.galleryCategories || [];
+  if (gal && cats.length) {
+    var hl = document.querySelector("[data-gallery-highlights]");
+    if (hl) {
+      hl.innerHTML = cats.map(function (c) {
+        return '<a class="hl-item" href="#' + c.id + '"><span class="hl-ring"><img src="' + c.cover + '" alt="" style="object-position:' + (c.coverPos || "center") + '"></span><span class="hl-name">' + c.title + "</span></a>";
       }).join("");
     }
+    gal.innerHTML = cats.map(function (c) {
+      var n = c.photos.length;
+      return '<article class="post" id="' + c.id + '">' +
+        '<header class="post-head"><span class="post-avatar">' + ICONS.paw + '</span><div><b>mervetveteriner</b><small>' + c.title + "</small></div></header>" +
+        '<div class="post-media">' +
+          '<div class="post-track" tabindex="0" aria-label="' + c.caption + ' fotoğrafları, kaydırın">' +
+            c.photos.map(function (p, i) {
+              return '<figure class="post-slide"><img src="' + p.src + '" alt="' + p.alt + '"' + (i ? ' loading="lazy"' : "") + ' style="object-position:' + (p.pos || "center") + '"></figure>';
+            }).join("") +
+          "</div>" +
+          (n > 1 ? '<span class="post-count">1/' + n + "</span>" +
+            '<button class="post-nav prev" aria-label="Önceki fotoğraf" hidden>&#8249;</button><button class="post-nav next" aria-label="Sonraki fotoğraf">&#8250;</button>' : "") +
+        "</div>" +
+        (n > 1 ? '<div class="post-dots">' + c.photos.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" : "") +
+        '<p class="post-caption"><b>mervetveteriner</b> ' + c.caption + "</p>" +
+        "</article>";
+    }).join("");
+
+    gal.querySelectorAll(".post").forEach(function (post) {
+      var track = post.querySelector(".post-track");
+      var n = track.children.length;
+      if (n < 2) return;
+      var dots = post.querySelectorAll(".post-dots i");
+      var count = post.querySelector(".post-count");
+      var prev = post.querySelector(".prev"), next = post.querySelector(".next");
+      function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function update() {
+        var i = idx();
+        dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+        count.textContent = i + 1 + "/" + n;
+        prev.hidden = i === 0; next.hidden = i === n - 1;
+      }
+      function go(d) { track.scrollTo({ left: (idx() + d) * track.clientWidth, behavior: "smooth" }); }
+      prev.addEventListener("click", function () { go(-1); });
+      next.addEventListener("click", function () { go(1); });
+      track.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      });
+      var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); });
+    });
+
+    document.querySelectorAll(".hl-item").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var el = document.getElementById(a.getAttribute("href").slice(1));
+        if (!el) return;
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      });
+    });
   }
 })();
