@@ -69,7 +69,7 @@
       '<div class="social"><a data-wa href="#" aria-label="WhatsApp">' + ICONS.wa + '</a><a data-ig href="#" aria-label="Instagram">' + ICONS.ig + "</a></div></div>" +
       "<div><h3>Sayfalar</h3><ul>" + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h3>Çalışma Saatleri</h3><ul>" +
-      "<li>Pazartesi: 09:00 – 19:00</li><li>Salı – Cumartesi: 09:00 – 21:00</li><li>Pazar: 09:30 – 21:00</li></ul>" +
+      "<li>Pazartesi: 09:00 – 19:00</li><li>Salıdan Cumartesiye: 09:00 – 21:00</li><li>Pazar: 09:30 – 21:00</li></ul>" +
       '<p style="margin-top:12px"><a data-maps href="#">' + S.address + "</a></p></div>" +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " " + S.name + ". Tüm hakları saklıdır.</span>" +
