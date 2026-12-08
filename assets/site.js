@@ -136,6 +136,14 @@
     el.innerHTML = '<span class="dot"></span>' + text;
   });
 
+  // ---------- Hero: Google puanı rozeti ----------
+  document.querySelectorAll("[data-hero-rating]").forEach(function (el) {
+    if (!S.googleRating) return;
+    el.innerHTML = ICONS.star + "<b>" + S.googleRating.toLocaleString("tr-TR", { minimumFractionDigits: 1 }) + "</b>" +
+      "<span>Google" + (S.googleReviewCount ? " · " + S.googleReviewCount + " yorum" : "") + "</span>";
+    el.hidden = false;
+  });
+
   // ---------- Google rating ----------
   document.querySelectorAll("[data-rating]").forEach(function (el) {
     var left;
