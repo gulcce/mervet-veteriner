@@ -395,3 +395,8 @@ html.lb-open { overflow: hidden; }
 .contact-list li:nth-child(2) a { color: var(--coral-dark); }
 .contact-list li:nth-child(3) a { color: #c13584; }
 .contact-list li:nth-child(4) a { color: #b7790f; }
+
+/* Hero puan rozeti → Google yorumları bölümüne kaydırır */
+a.hv-rating { color: var(--ink); text-decoration: none; cursor: pointer; transition: box-shadow .2s; }
+a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
+#yorumlar { scroll-margin-top: 96px; }
