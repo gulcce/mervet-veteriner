@@ -65,7 +65,7 @@
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
-      "<div><h3>" + S.name + "</h3><p>Yücetepe, Çankaya. Kedi ve köpekler için veteriner kliniği.</p>" +
+      "<div><h3>" + S.name + "</h3><p>Dostlarınızın sağlığı için güler yüzlü, şeffaf ve hekimle birebir iletişime dayalı veteriner hizmeti.</p>" +
       '<div class="social"><a data-wa href="#" aria-label="WhatsApp">' + ICONS.wa + '</a><a data-ig href="#" aria-label="Instagram">' + ICONS.ig + "</a></div></div>" +
       "<div><h3>Sayfalar</h3><ul>" + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h3>Çalışma Saatleri</h3><ul>" +
@@ -159,7 +159,7 @@
     }
     el.innerHTML =
       '<div class="rating-left">' + left + "</div>" +
-      '<div class="btn-row"><a class="btn btn-ghost" style="color:var(--ink)" data-maps-x href="#">Yorumları Oku</a>' +
+      '<div class="btn-row"><a class="btn btn-ghost" style="color:var(--teal-dark)" data-maps-x href="#">Yorumları Oku</a>' +
       '<a class="btn btn-primary" data-review-x href="#">' + ICONS.star.replace("#fbbc04", "#fff") + "Yorum Yap</a></div>" +
       ((S.googleReviews || []).length ? '<div class="review-list">' + S.googleReviews.map(function (r) {
         return '<figure class="review"><div class="stars">' + ICONS.star.repeat(5) + "</div>" +
