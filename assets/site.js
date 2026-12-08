@@ -43,7 +43,7 @@
     header.className = "site-header";
     header.innerHTML =
       '<nav class="wrap nav" aria-label="Ana menü">' +
-      '<a class="brand" href="index.html"><span class="brand-mark">' + ICONS.paw + "</span>" +
+      '<a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="48" height="48">' +
       "<span>Mer-Vet<small>Veteriner Kliniği</small></span></a>" +
       '<ul class="nav-links" id="nav-links">' +
       NAV.map(function (n) {
