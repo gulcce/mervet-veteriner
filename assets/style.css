@@ -403,3 +403,17 @@ html.lb-open { overflow: hidden; }
 a.hv-rating { color: var(--ink); text-decoration: none; cursor: pointer; transition: box-shadow .2s; }
 a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
 #yorumlar { scroll-margin-top: 96px; }
+
+/* ---------- Sizin için ufak bilgiler ---------- */
+.tips { position: relative; }
+.tips-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: none; }
+.tips-track::-webkit-scrollbar { display: none; }
+.tip-card { flex: 0 0 calc((100% - 3 * 18px) / 4); aspect-ratio: 9 / 16; scroll-snap-align: start; border: 0; padding: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 10px 26px rgba(15, 60, 55, .14); cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+.tip-card img { width: 100%; height: 100%; object-fit: cover; }
+.tip-card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(15, 60, 55, .22); }
+.tips-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: var(--teal-dark); font-size: 2rem; line-height: 1; padding: 0 0 4px; cursor: pointer; box-shadow: 0 8px 20px rgba(15, 60, 55, .2); }
+.tips-nav[hidden] { display: none; }
+.tips-prev { left: -14px; }
+.tips-next { right: -14px; }
+@media (max-width: 900px) { .tip-card { flex-basis: calc((100% - 2 * 18px) / 2.6); } }
+@media (max-width: 600px) { .tip-card { flex-basis: 70%; } .tips-nav { display: none; } }

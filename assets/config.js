@@ -87,4 +87,22 @@ window.SITE = {
       { src: "assets/img/galeri/cocker-bakim.jpg", alt: "Bakım sonrası cocker spaniel dostumuz", pos: "center 40%" },
     ] },
   ],
+  // Ana sayfadaki "Sizin için ufak bilgiler" kartları (assets/img/bilgi/)
+  tips: [
+    { src: "assets/img/bilgi/kum-kabi.jpg", alt: "Kediniz kum kabında zorlanıyor mu?" },
+    { src: "assets/img/bilgi/kisirlastirma-zamani.jpg", alt: "Kısırlaştırma için en uygun zaman nedir?" },
+    { src: "assets/img/bilgi/asi-takvimi.jpg", alt: "Yavrularda aşı takvimi ne zaman başlar?" },
+    { src: "assets/img/bilgi/agiz-dis-sagligi.jpg", alt: "Ağız ve diş sağlığı neden önemlidir?" },
+    { src: "assets/img/bilgi/anestezi-aclik.jpg", alt: "Anestezi öncesi neden açlık süresi istenir?" },
+    { src: "assets/img/bilgi/kulak-hematomu.jpg", alt: "Köpeğinizin kulağında şişlik mi oluştu?" },
+    { src: "assets/img/bilgi/kisirlastirma-beslenme.jpg", alt: "Kısırlaştırma sonrası beslenme nasıl değişmeli?" },
+    { src: "assets/img/bilgi/mama-degisimi.jpg", alt: "Mama değiştirirken nelere dikkat edilmeli?" },
+    { src: "assets/img/bilgi/acil-durumlar.jpg", alt: "Hangi durumlarda vakit kaybetmeden gelmelisiniz?" },
+    { src: "assets/img/bilgi/zehirli-bitkiler.jpg", alt: "Hangi ev bitkileri zehirlidir?" },
+    { src: "assets/img/bilgi/candida.jpg", alt: "Candida mantarı idrar yolunu nasıl etkiler?" },
+    { src: "assets/img/bilgi/yasli-dostlar.jpg", alt: "Yaşlı dostlarda kontroller ne sıklıkla yapılmalı?" },
+    { src: "assets/img/bilgi/dis-eti.jpg", alt: "Köpeğinizin ağzında kötü koku var mı?" },
+    { src: "assets/img/bilgi/parazit.jpg", alt: "İç-dış parazit uygulamaları neden düzenli yapılmalı?" },
+    { src: "assets/img/bilgi/kiraz-goz.jpg", alt: "Kedinizin gözünde pembe bir şişlik mi var?" },
+  ],
 };
