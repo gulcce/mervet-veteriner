@@ -417,3 +417,15 @@ a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
 .tips-next { right: -14px; }
 @media (max-width: 900px) { .tip-card { flex-basis: calc((100% - 2 * 18px) / 2.6); } }
 @media (max-width: 600px) { .tip-card { flex-basis: 70%; } .tips-nav { display: none; } }
+
+/* ---------- Telefon düzeltmeleri ---------- */
+.site-footer { margin-top: 0; }
+@media (max-width: 600px) {
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .btn-row .btn { justify-content: center; text-align: center; }
+  .price-note { grid-template-columns: 1fr !important; gap: 14px; padding: 22px; }
+  .price-note .btn { display: flex; justify-content: center; }
+  .rating-box { padding: 24px 22px; }
+  .rating-box .btn-row { width: 100%; }
+  .tips-track { margin: 0 -20px; padding: 6px 20px 18px; scroll-padding: 0 20px; }
+}
