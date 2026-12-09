@@ -490,7 +490,12 @@ a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
 .team-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1000px; margin: 0 auto 28px; }
 .team-photo { margin: 0; border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); }
 .team-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-@media (max-width: 600px) { .team-photos { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 600px) {
+  .team-photos { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 -20px 28px; padding: 4px 20px 14px; scroll-padding: 0 20px; scrollbar-width: none; }
+  .team-photos::-webkit-scrollbar { display: none; }
+  .team-photos .team-photo { flex: 0 0 86%; scroll-snap-align: start; }
+}
 .team-card img.avatar { width: 120px; height: 120px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 18px rgba(15, 60, 55, .18); }
 
 /* İletişim: harita altta, yatay */
