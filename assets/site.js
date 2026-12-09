@@ -1,6 +1,11 @@
 (function () {
   var S = window.SITE;
 
+  // Adres çubuğunda "/index.html" görünmesin.
+  if (/\/index\.html$/.test(location.pathname) && location.protocol !== "file:") {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+  }
+
   var ICONS = {
     paw: '<svg viewBox="0 0 24 24"><path d="M12 13c-2.8 0-6 3.1-6 5.6 0 1.4 1 2.4 2.5 2.4 1.2 0 2.2-.6 3.5-.6s2.3.6 3.5.6c1.5 0 2.5-1 2.5-2.4 0-2.5-3.2-5.6-6-5.6zM6.3 11.6c1.2-.4 1.7-2 1.2-3.5S5.7 5.7 4.5 6.1s-1.7 2-1.2 3.5 1.8 2.4 3 2zM9.4 7.9c1.4 0 2.4-1.5 2.4-3.3S10.8 1.3 9.4 1.3 7 2.8 7 4.6s1 3.3 2.4 3.3zm5.2 0c1.4 0 2.4-1.5 2.4-3.3s-1-3.3-2.4-3.3-2.4 1.5-2.4 3.3 1 3.3 2.4 3.3zm5.9-1.8c-1.2-.4-2.5.5-3 2s0 3.1 1.2 3.5 2.5-.5 3-2 0-3.1-1.2-3.5z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.2 24l6.3-1.6A11.8 11.8 0 0 0 24 12.2a11.7 11.7 0 0 0-3.6-8.6z"/></svg>',
@@ -31,7 +36,7 @@
   // ---------- Header & footer ----------
   var page = document.body.getAttribute("data-page");
   var NAV = [
-    ["index.html", "Ana Sayfa", "home"],
+    ["./", "Ana Sayfa", "home"],
     ["hakkimizda.html", "Hakkımızda", "about"],
     ["hizmetler.html", "Hizmetler", "services"],
     ["galeri.html", "Galeri", "gallery"],
@@ -43,7 +48,7 @@
     header.className = "site-header";
     header.innerHTML =
       '<nav class="wrap nav" aria-label="Ana menü">' +
-      '<a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="48" height="48">' +
+      '<a class="brand" href="./"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="48" height="48">' +
       "<span>Mer-Vet<small>Veteriner Kliniği</small></span></a>" +
       '<ul class="nav-links" id="nav-links">' +
       NAV.map(function (n) {
