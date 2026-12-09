@@ -487,8 +487,10 @@ a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
 @media (max-width: 800px) { .faq { grid-template-columns: 1fr; } }
 
 /* Hakkımızda: ekip fotoğrafı */
-.team-photo { margin: 0 auto 28px; max-width: 760px; border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); }
-.team-photo img { width: 100%; aspect-ratio: 1281 / 1003; object-fit: cover; }
+.team-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1000px; margin: 0 auto 28px; }
+.team-photo { margin: 0; border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); }
+.team-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 600px) { .team-photos { grid-template-columns: 1fr; gap: 16px; } }
 .team-card img.avatar { width: 120px; height: 120px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 18px rgba(15, 60, 55, .18); }
 
 /* İletişim: harita altta, yatay */
