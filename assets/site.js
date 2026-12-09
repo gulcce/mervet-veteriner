@@ -1,9 +1,9 @@
 (function () {
   var S = window.SITE;
 
-  // Adres çubuğunda "/index.html" görünmesin.
-  if (/\/index\.html$/.test(location.pathname) && location.protocol !== "file:") {
-    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+  // Adres çubuğunda ".html" uzantısı görünmesin (/index.html → /, /galeri.html → /galeri).
+  if (/\.html$/.test(location.pathname) && location.protocol !== "file:") {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") + location.search + location.hash);
   }
 
   var ICONS = {
@@ -37,10 +37,10 @@
   var page = document.body.getAttribute("data-page");
   var NAV = [
     ["./", "Ana Sayfa", "home"],
-    ["hakkimizda.html", "Hakkımızda", "about"],
-    ["hizmetler.html", "Hizmetler", "services"],
-    ["galeri.html", "Galeri", "gallery"],
-    ["iletisim.html", "İletişim", "contact"],
+    ["hakkimizda", "Hakkımızda", "about"],
+    ["hizmetler", "Hizmetler", "services"],
+    ["galeri", "Galeri", "gallery"],
+    ["iletisim", "İletişim", "contact"],
   ];
 
   var header = document.getElementById("site-header");
