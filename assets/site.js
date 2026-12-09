@@ -366,4 +366,22 @@
       });
     });
   }
+
+  // Süreç kartları: kapak + arkasındaki fotoğraf, kaydırmalı
+  document.querySelectorAll("[data-pc]").forEach(function (box) {
+    var track = box.querySelector(".pc-track"), n = track.children.length;
+    if (n < 2) return;
+    var prev = document.createElement("button"), next = document.createElement("button"), dots = document.createElement("div");
+    prev.className = "pc-btn prev"; prev.setAttribute("aria-label", "Önceki fotoğraf"); prev.innerHTML = "&#8249;";
+    next.className = "pc-btn next"; next.setAttribute("aria-label", "Sonraki fotoğraf"); next.innerHTML = "&#8250;";
+    dots.className = "pc-dots";
+    for (var k = 0; k < n; k++) dots.appendChild(document.createElement("i"));
+    box.append(prev, next, dots);
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function upd() { var i = idx(); prev.hidden = i === 0; next.hidden = i === n - 1;
+      [].forEach.call(dots.children, function (d, j) { d.classList.toggle("on", j === i); }); }
+    function go(d) { track.scrollTo({ left: (idx() + d) * track.clientWidth, behavior: "smooth" }); }
+    prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
+    track.addEventListener("scroll", upd, { passive: true }); upd();
+  });
 })();
