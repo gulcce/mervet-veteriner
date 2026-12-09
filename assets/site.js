@@ -306,22 +306,59 @@
     var tipCat = { caption: "Sizin için ufak bilgiler", photos: S.tips };
     tipsEl.innerHTML = '<button class="tips-nav tips-prev" aria-label="Önceki kartlar">&#8249;</button>' +
       '<div class="tips-track">' + S.tips.map(function (t, i) {
-        return '<button class="tip-card" data-i="' + i + '" aria-label="' + t.alt + ' (büyüt)"><img src="' + t.src + '" alt="' + t.alt + '" loading="lazy"></button>';
+        var thumb = t.src.replace("/bilgi/", "/bilgi/kucuk/");
+        return '<button class="tip-card" data-i="' + i + '" aria-label="' + t.alt + ' (büyüt)"><img src="' + thumb + '" alt="' + t.alt + '" decoding="async" draggable="false"></button>';
       }).join("") + '</div>' +
       '<button class="tips-nav tips-next" aria-label="Sonraki kartlar">&#8250;</button>';
     var tTrack = tipsEl.querySelector(".tips-track");
+    var tCards = tTrack.querySelectorAll(".tip-card");
+    // Bir kart + boşluk genişliği; oklar her seferinde ekrandaki kart sayısı kadar kaydırır.
+    function tipStep() { return tCards.length > 1 ? tCards[1].offsetLeft - tCards[0].offsetLeft : tTrack.clientWidth; }
+    function tipMax() { return tTrack.scrollWidth - tTrack.clientWidth; }
     function tipsUpdate() {
       tipsEl.querySelector(".tips-prev").hidden = tTrack.scrollLeft < 8;
-      tipsEl.querySelector(".tips-next").hidden = tTrack.scrollLeft + tTrack.clientWidth > tTrack.scrollWidth - 8;
     }
-    function tipsGo(d) { tTrack.scrollBy({ left: d * tTrack.clientWidth * 0.8, behavior: "smooth" }); }
+    function tipsGo(d) {
+      var step = tipStep(), per = Math.max(1, Math.round(tTrack.clientWidth / step));
+      var idx = Math.round(tTrack.scrollLeft / step);
+      var atEnd = tTrack.scrollLeft >= tipMax() - 8;
+      // Sondayken ileri ok başa döner.
+      var target = d > 0 && atEnd ? 0 : Math.min(Math.max(0, (idx + d * per) * step), tipMax());
+      tTrack.scrollTo({ left: target, behavior: "smooth" });
+    }
     tipsEl.querySelector(".tips-prev").addEventListener("click", function () { tipsGo(-1); });
     tipsEl.querySelector(".tips-next").addEventListener("click", function () { tipsGo(1); });
-    var tt; tTrack.addEventListener("scroll", function () { clearTimeout(tt); tt = setTimeout(tipsUpdate, 60); });
+    var tt; tTrack.addEventListener("scroll", function () { clearTimeout(tt); tt = setTimeout(tipsUpdate, 60); }, { passive: true });
     window.addEventListener("resize", tipsUpdate);
     tipsUpdate();
-    tTrack.querySelectorAll(".tip-card").forEach(function (c) {
-      c.addEventListener("click", function () { lbOpen(tipCat, +c.getAttribute("data-i")); });
+
+    // Fareyle sürükleyerek kaydırma (dokunmatik ekran zaten kendi kaydırır).
+    var drag = null, moved = false;
+    tTrack.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, left: tTrack.scrollLeft }; moved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; tTrack.classList.add("dragging"); }
+      if (moved) tTrack.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!drag) return;
+      drag = null;
+      if (moved) {
+        tTrack.classList.remove("dragging");
+        var step = tipStep();
+        tTrack.scrollTo({ left: Math.min(Math.round(tTrack.scrollLeft / step) * step, tipMax()), behavior: "smooth" });
+      }
+    });
+
+    tCards.forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (moved) { e.preventDefault(); moved = false; return; }
+        lbOpen(tipCat, +c.getAttribute("data-i"));
+      });
     });
   }
 })();
