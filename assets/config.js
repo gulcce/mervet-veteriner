@@ -86,6 +86,35 @@ window.SITE = {
       { src: "assets/img/galeri/pomeranian-bakim.jpg", alt: "Bakımı yapılan pomeranian dostumuz", pos: "center" },
       { src: "assets/img/galeri/cocker-bakim.jpg", alt: "Bakım sonrası cocker spaniel dostumuz", pos: "center 40%" },
     ] },
+    { id: "goz", title: "Göz Tedavileri", caption: "Göz tedavilerimiz", cover: "assets/img/galeri/goz-1-1.jpg", coverPos: "center", photos: [
+      { src: "assets/img/galeri/goz-1-1.jpg", alt: "Göz tedavisi öncesi ve sonrası yavru kedi", pos: "center" },
+    ] },
+    { id: "cilt", title: "Cilt Tedavileri", caption: "Cilt tedavilerimiz", cover: "assets/img/galeri/cilt-1-1.jpg", coverPos: "center", photos: [
+      { src: "assets/img/galeri/cilt-1-1.jpg", alt: "Cilt tedavisi öncesi ve sonrası", pos: "center" },
+      { src: "assets/img/galeri/cilt-2-1.jpg", alt: "Cilt tedavisi öncesi ve sonrası", pos: "center" },
+      { src: "assets/img/galeri/cilt-3-1.jpg", alt: "Cilt tedavisi öncesi ve sonrası", pos: "center" },
+      { src: "assets/img/galeri/cilt-4-1.jpg", alt: "Cilt tedavisi süreci", pos: "center" },
+    ] },
+    { id: "yara", title: "Yara Tedavileri", caption: "Yara tedavilerimiz", cover: "assets/img/galeri/yara-1-1.jpg", coverPos: "center", photos: [
+      { src: "assets/img/galeri/yara-1-1.jpg", alt: "Yara tedavisi öncesi ve sonrası", pos: "center" },
+      { src: "assets/img/galeri/yara-2-2.jpg", alt: "Yara tedavisi: ilk gün", pos: "center" },
+      { src: "assets/img/galeri/yara-2-3.jpg", alt: "Yara tedavisi: iyileşme süreci", pos: "center" },
+      { src: "assets/img/galeri/yara-2-4.jpg", alt: "Yara tedavisi: iyileşme süreci", pos: "center" },
+    ] },
+    { id: "operasyonlar", title: "Operasyonlar", caption: "Operasyonlarımız", cover: "assets/img/galeri/op-1-1.jpg", coverPos: "center", photos: [
+      { src: "assets/img/galeri/op-1-1.jpg", alt: "Operasyon öncesi görüntüleme ve hastamız", pos: "center" },
+      { src: "assets/img/galeri/op-2-1.jpg", alt: "Operasyon sonrası hastamız", pos: "center" },
+      { src: "assets/img/galeri/op-2-2.jpg", alt: "Operasyon", pos: "center" },
+      { src: "assets/img/galeri/op-2-3.jpg", alt: "Kalp ultrasonu (ekokardiyografi) görüntüleri", pos: "center" },
+      { src: "assets/img/galeri/op-2-4.jpg", alt: "Operasyon sonrası iyileşen hastamız", pos: "center" },
+      { src: "assets/img/galeri/op-3-1.jpg", alt: "Kısırlaştırma sonrası kardeş kediler", pos: "center" },
+      { src: "assets/img/galeri/op-3-2.jpg", alt: "Kısırlaştırma operasyonu", pos: "center" },
+      { src: "assets/img/galeri/op-3-3.jpg", alt: "Yoğun bakım ünitesinde dinlenen hastalarımız", pos: "center" },
+      { src: "assets/img/galeri/op-3-4.jpg", alt: "Yoğun bakım ünitesinde dinlenen hastalarımız", pos: "center" },
+    ] },
+    { id: "dis", title: "Diş Tedavileri", caption: "Diş tedavilerimiz", cover: "assets/img/galeri/dis-1-1.jpg", coverPos: "center", photos: [
+      { src: "assets/img/galeri/dis-1-1.jpg", alt: "Diş tedavisi öncesi ve sonrası", pos: "center" },
+    ] },
   ],
   // Ana sayfadaki "Sizin için ufak bilgiler" kartları (assets/img/bilgi/)
   tips: [

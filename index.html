@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261208v">
+<link rel="stylesheet" href="assets/style.css?v=20261209a">
 <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
 <link rel="apple-touch-icon" href="assets/img/hero-logo.jpg">
 </head>
@@ -39,13 +39,9 @@
           <a class="btn btn-ghost" style="color:var(--teal-dark)" href="hizmetler.html">Hizmetlerimiz</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hv-blob" aria-hidden="true"></div>
-        <img class="hv-main" src="assets/img/hekim-masa.jpg" alt="Veteriner Hekim İlhan Onur Ünübol kliniğimizde, masasında bir kediyle">
-        <img class="hv-sub hv-sub1" src="assets/img/hero-hekim.jpg" alt="Veteriner hekimimiz bir köpeği muayene ederken">
-        <img class="hv-sub hv-sub2" src="assets/img/hero-hekim-labrador.jpg" alt="Veteriner hekimimiz bir labradora sarılırken">
-        <img class="hv-sub hv-sub3" src="assets/img/hero-yavru-kedi.jpg" alt="Tedavisi süren yavru kedi dostumuz">
-        <a class="hv-badge hv-rating" href="#yorumlar" data-hero-rating hidden></a>
+      <div class="hero-visual hv-duo">
+        <div class="hv-circle hv-c1"><img src="assets/img/hekim-masa.jpg" alt="Veteriner Hekim İlhan Onur Ünübol kliniğimizde, masasında bir kediyle"></div>
+        <div class="hv-circle hv-c2"><img src="assets/img/hero-hekim-labrador-hd.jpg" alt="Veteriner hekimimiz İlhan Onur Ünübol, başını ona yaslayan bir köpekle"></div>
         <span class="hand hv-note" aria-hidden="true">İlhan Hoca iş başında</span>
       </div>
     </div>
@@ -79,10 +75,36 @@
 
   <section>
     <div class="wrap">
+      <div class="section-head center">
+        <h2>Muayene ve Operasyon Süreçlerimiz</h2>
+      </div>
+      <div class="grid-3 process-grid">
+        <div class="card process-card">
+          <img src="assets/img/galeri/op-2-1.jpg" alt="Kliniğimizde operasyon ve gaz anestezisi süreci" loading="lazy">
+          <h3>Operasyon ve Anestezi Süreci</h3>
+          <p>Operasyon öncesinde dostlarımızın yaşına, ırkına ve genel sağlık durumuna uygun anestezi protokolü belirliyor, operasyonlarımızda inhalasyon (gaz) anestezisi kullanıyoruz.</p>
+          <p>Kısırlaştırma operasyonları sonrasında hastalarımız, klinik durumlarına bağlı olarak aynı gün taburcu edilebilmektedir. Evde pansuman ve yakalık kullanımı gereksinimi, uygulanan cerrahi teknik ve hastanın durumuna göre hekimimiz tarafından belirlenmektedir.</p>
+        </div>
+        <div class="card process-card">
+          <img src="assets/img/galeri/op-2-3.jpg" alt="Kliniğimizde kalp ultrasonu (ekokardiyografi) görüntüleri" loading="lazy">
+          <h3>Kalp ve Batın Ultrason Muayeneleri</h3>
+          <p>Kalp ve batın ultrason muayenelerimizde uzman ekibimizle aynı gün içerisinde hem muayenenizi gerçekleştirebilir hem de raporunuzu alabilirsiniz.</p>
+        </div>
+        <div class="card process-card">
+          <img src="assets/img/galeri/dis-1-1.jpg" alt="Kliniğimizde diş muayenesi" loading="lazy">
+          <h3>Ağız, Diş ve Diş Eti Sağlığı</h3>
+          <p>Ağız, diş ve diş eti muayenelerinde ve operasyonlarında bu alana özel dental röntgen cihazı kullanarak tanı ve tedavi planlamasını destekliyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <div class="highlight">
         <div>
           <span class="eyebrow">Kliniğimizin farkı</span>
-          <h2>Veteriner hekiminiz her zaman bir mesaj uzağınızda</h2>
+          <h2>Veteriner hekiminiz bir mesaj kadar uzağınızda</h2>
           <p>Kliniğimizin hekimi aynı zamanda kliniğin sahibidir. Dostunuzu muayene eden hekim, tedavi sonrası sorularınızı da bizzat yanıtlar. İlaç saati, beslenme, yara bakımı… Aklınıza takılan her şey için WhatsApp'tan doğrudan yazabilirsiniz.</p>
         </div>
         <div class="btn-row" style="justify-content:flex-end">
@@ -94,23 +116,25 @@
   </section>
 
   <section class="bg-white">
-    <div class="wrap grid-2" style="gap:28px; align-items:start">
-      <div class="card">
-        <span class="eyebrow">Çalışma Saatleri</span>
-        <h2 style="font-size:1.6rem">Haftanın 7 günü açığız</h2>
-        <table class="hours-table" data-hours></table>
-      </div>
-      <div>
-        <div class="price-note" style="grid-template-columns:auto 1fr; margin-bottom:20px">
-          <div class="icon" data-icon="check"></div>
-          <div>
-            <h3>Şeffaf fiyatlandırma</h3>
-            <p>Fiyatlarımızı <strong>Ankara Veteriner Hekimleri Odası</strong>'nın yayımladığı güncel asgari ücret tarifesine göre belirliyoruz.</p>
-            <p style="margin-top:12px"><a class="btn btn-coral" data-price href="#">Fiyat Tarifesini İncele</a></p>
-          </div>
+    <div class="wrap">
+      <div class="grid-2 hours-price">
+        <div class="card">
+          <span class="eyebrow">Çalışma Saatleri</span>
+          <h2 style="font-size:1.6rem">Haftanın 7 günü açığız</h2>
+          <table class="hours-table" data-hours></table>
         </div>
-        <div class="rating-box" id="yorumlar" data-rating></div>
+        <div class="card price-card">
+          <h2 style="font-size:1.6rem">Şeffaf fiyatlandırma</h2>
+          <p>Fiyatlandırma, Ankara Veteriner Hekimleri Odası'nın yayınladığı güncel asgari ücret tarifesine göre belirlenmektedir.</p>
+          <ul class="price-points">
+            <li><span class="pp-icon" data-icon="check"></span><span><strong>Güncel ve adil fiyatlar</strong>Resmî tarifeye uygun, şeffaf ücretlendirme.</span></li>
+            <li><span class="pp-icon" data-icon="check"></span><span><strong>İşlem öncesi bilgilendirme</strong>Tüm süreç ve maliyet hakkında önceden net bilgi.</span></li>
+            <li><span class="pp-icon" data-icon="check"></span><span><strong>Sürpriz ücret yok</strong>Onayınız olmadan ek işlem veya ücret uygulanmaz.</span></li>
+          </ul>
+          <p class="center"><a class="btn btn-coral" data-price href="#">Fiyat Tarifelerini İncele</a></p>
+        </div>
       </div>
+      <div class="rating-box rating-wide" id="yorumlar" data-rating></div>
     </div>
   </section>
 
@@ -129,7 +153,7 @@
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow">Sıkça Sorulan Sorular</span>
-        <h2>Merak ettikleriniz</h2>
+        <h2 class="h-bar">Merak ettikleriniz</h2>
       </div>
       <div class="faq">
         <details><summary>Randevu almam gerekiyor mu?</summary><div>Çalışma saatlerimiz içinde randevusuz da gelebilirsiniz. Ancak beklememeniz için WhatsApp'tan önceden yazmanızı öneririz; size uygun saati birlikte belirleriz.</div></details>
@@ -140,13 +164,36 @@
         <details><summary>Yavru dostum için ilk ne zaman gelmeliyim?</summary><div>Yavru kedi ve köpekler için ilk kontrol genellikle 6–8 haftalıkken yapılır. Bu ziyarette genel muayene, parazit uygulaması ve kişisel aşı takvimi planlanır.</div></details>
         <details><summary>Kısırlaştırma için ne zaman getirmeliyim?</summary><div>Uygun zaman; türe, cinsiyete ve dostunuzun sağlık durumuna göre değişir. Ön muayenede hekimimiz en doğru zamanı ve işlem öncesi hazırlığı sizinle paylaşır.</div></details>
         <details><summary>Ödemeyi nasıl yapabilirim?</summary><div>Ödeme seçenekleri için kliniğimizle WhatsApp üzerinden iletişime geçebilirsiniz.</div></details>
+        <details><summary>Hiç dışarıya çıkmayan kedilerde de iç ve dış parazit uygulamalarına gerek var mı?</summary><div>Evet, evden çıkmayan kediler de ayakkabı, kıyafet ve çeşitli çevresel etkenler aracılığıyla parazitlere maruz kalabilir. İç ve dış parazit uygulamaları, kedinizin yaşam koşullarına ve sağlık durumuna göre veteriner hekiminiz tarafından planlanmalıdır.</div></details>
+        <details><summary>Kısırlaştırma operasyonlarında süreç nasıl ilerler?</summary><div>
+          <p><strong>Kısırlaştırma Operasyonu Süreci 🐾</strong></p>
+          <ol class="faq-steps">
+            <li><strong>Ön Muayene:</strong> Operasyon öncesinde hastamızın genel sağlık durumu değerlendirilir. Yapılacak kan testleri ve gerekli tetkikler belirlenir.</li>
+            <li><strong>Operasyon Öncesi Hazırlık:</strong> Operasyondan bir gece önce mama ve su tüketimi sonlandırılır. Hastamız ertesi sabah aç ve susuz olarak kliniğimize getirilir.</li>
+            <li><strong>Kan Testleri:</strong> Operasyon öncesinde gerekli kan testleri yapılarak anesteziye uygunluğu değerlendirilir.</li>
+            <li><strong>Operasyon ve Gaz Anestezi:</strong> Operasyon, gaz anestezi altında gerçekleştirilir. Gaz anestezinin önemli avantajlarından biri, operasyon bittiğinde anestezik gazın kesilmesiyle hastamızın uyanma sürecinin başlamasıdır.</li>
+            <li><strong>Yoğun Bakım ve Takip:</strong> Operasyon sonrasında hastamız yoğun bakım ünitesine alınır. Solunum, kalp fonksiyonları ve yaşamsal bulguları yakından takip edilir.</li>
+            <li><strong>Taburculuk:</strong> Yaşamsal bulguları normale döndüğünde hastamız aynı gün taburcu edilir. Evine giderek dinlenir ve beslenmesine yeniden başlar. ❤️</li>
+          </ol>
+          <p>Amacımız; her hastamıza operasyon öncesinden taburculuk sürecine kadar güvenli, kontrollü ve konforlu bir sağlık hizmeti sunmaktır.</p>
+        </div></details>
+        <details><summary>Mantar ve egzama bulaşıcı mıdır?</summary><div>
+          <p>Bazı mantar enfeksiyonları insanlara ve diğer hayvanlara bulaşabilirken egzama bulaşıcı değildir. Doğru tanı ve uygun tedavinin belirlenmesi için dermatolojik muayene önemlidir.</p>
+          <p><strong>Not:</strong> Kliniğimizde dermatolojik hastalıkların tedavisinde, gerekli görüldüğünde hastaya özgü ilaç ve kremler hazırlanmaktadır.</p>
+        </div></details>
+        <details><summary>Kedilerde SDMA testi nedir?</summary><div>SDMA, kedilerde böbrek fonksiyonlarının değerlendirilmesinde kullanılan bir kan belirtecidir. Böbrek fonksiyonlarındaki azalmaların erken dönemde tespit edilmesine yardımcı olur ve diğer tahlillerle birlikte değerlendirilir.</div></details>
+      </div>
+      <div class="faq-cta">
+        <h3>Sizin de sormak istedikleriniz var mı?</h3>
+        <p>Merak ettiğiniz konular hakkında veteriner hekimimizle iletişime geçebilirsiniz.</p>
+        <a class="btn btn-primary" data-wa="Merhaba, bir sorum var." href="#" data-icon="wa">Hemen Şimdi İletişime Geçin</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer id="site-footer"></footer>
-<script src="assets/config.js?v=20261208v"></script>
-<script src="assets/site.js?v=20261208v"></script>
+<script src="assets/config.js?v=20261209a"></script>
+<script src="assets/site.js?v=20261209a"></script>
 </body>
 </html>

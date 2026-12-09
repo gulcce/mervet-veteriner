@@ -429,3 +429,67 @@ a.hv-rating:hover { box-shadow: 0 16px 34px rgba(11, 79, 74, .28); }
   .rating-box .btn-row { width: 100%; }
   .tips-track { margin: 0 -20px; padding: 6px 20px 18px; scroll-padding: 0 20px; }
 }
+
+/* ---------- Hekim geri bildirimi (2026-12-09) ---------- */
+/* Hero: iki yuvarlak fotoğraf */
+.hv-duo { height: 540px; }
+.hv-circle { position: absolute; border-radius: 50%; }
+.hv-circle::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg, #f6b56b, #f59a6b); transform: translate(-18px, 16px); }
+.hv-circle img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 22px 46px rgba(11, 79, 74, .22); }
+.hv-c1 { width: 380px; height: 380px; left: 10px; top: 20px; }
+.hv-c1 img { object-position: 50% 30%; }
+.hv-c2 { width: 270px; height: 270px; right: -10px; bottom: 0; animation: floaty 6s ease-in-out infinite; }
+.hv-c2::before { transform: translate(-14px, 14px); }
+.hv-duo .hv-note { left: 80px; top: -18px; z-index: 2; }
+@media (max-width: 1100px) { .hv-c1 { width: 340px; height: 340px; left: 10px; } .hv-c2 { width: 250px; height: 250px; } .hv-duo { height: 480px; } }
+@media (max-width: 900px) { .hv-duo { height: 420px; max-width: 460px; } .hv-c1 { width: 300px; height: 300px; left: 18px; top: 26px; } .hv-c2 { width: 210px; height: 210px; } .hv-duo .hv-note { left: 40px; top: -14px; } }
+@media (max-width: 420px) { .hv-duo { height: 350px; } .hv-c1 { width: 250px; height: 250px; } .hv-c2 { width: 170px; height: 170px; } .hv-circle img { border-width: 6px; } }
+@media (prefers-reduced-motion: reduce) { .hv-c2 { animation: none; } }
+
+/* Süreçler */
+.process-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.process-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.process-card h3 { margin: 20px 22px 8px; }
+.process-card p { margin: 0 22px 12px; }
+.process-card p:last-child { margin-bottom: 22px; }
+
+/* Çalışma saatleri + fiyat: eşit boy */
+.hours-price { gap: 28px; align-items: stretch; margin-bottom: 28px; }
+.price-card > p { color: var(--muted); }
+.price-points { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 14px; }
+.price-points li { display: flex; gap: 14px; align-items: center; }
+.price-points strong { display: block; color: var(--ink); }
+.price-points li > span:last-child { color: var(--muted); font-size: .95rem; }
+.pp-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--coral), #f59a6b); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(242, 120, 92, .3); }
+.pp-icon svg { width: 24px; height: 24px; fill: #fff; }
+
+/* Google yorumları: yatay */
+.rating-wide { display: grid; grid-template-columns: 310px 1fr; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 18px; align-items: start; }
+.rating-wide .rating-left { grid-column: 1; grid-row: 1; }
+.rating-wide > .btn-row { grid-column: 1; grid-row: 2; align-self: start; flex-wrap: nowrap; gap: 10px; }
+.rating-wide > .btn-row .btn { padding-left: 18px; padding-right: 18px; }
+.rating-wide .review-list { grid-column: 2; grid-row: 1 / 3; grid-template-columns: repeat(3, 1fr); border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 28px; }
+@media (max-width: 1000px) { .rating-wide { grid-template-columns: 1fr; } .rating-wide .review-list { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
+
+/* SSS: iki sütun */
+.faq { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; align-items: start; }
+.faq details { margin-bottom: 0; border-radius: 18px; }
+.faq summary { padding: 20px 22px; }
+.faq summary::after { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--teal-soft); display: grid; place-items: center; font-size: 1.4rem; }
+.faq details > div p { margin: 0 0 10px; }
+.faq-steps { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+.h-bar::after { content: ""; display: block; width: 56px; height: 6px; border-radius: 6px; background: var(--coral); margin: 14px auto 0; }
+.faq-cta { margin-top: 28px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 22px; box-shadow: var(--shadow); }
+.faq-cta h3 { margin: 0 0 6px; }
+.faq-cta p { color: var(--muted); margin: 0 0 18px; }
+@media (max-width: 800px) { .faq { grid-template-columns: 1fr; } }
+
+/* Hakkımızda: ekip fotoğrafı */
+.team-photo { margin: 0 auto 28px; max-width: 760px; border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: var(--shadow); }
+.team-photo img { width: 100%; aspect-ratio: 1000 / 660; object-fit: cover; }
+img.avatar { object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 18px rgba(15, 60, 55, .18); }
+
+/* İletişim: harita altta, yatay */
+.map-wide { display: block; width: 100%; height: 380px; margin-top: 28px; }
+@media (max-width: 600px) { .map-wide { height: 300px; } }
+.rating-wide .review blockquote { font-size: .92rem; }
